@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CATECOIN ($CATE) — A New Paw Has Joined the Family</title>
+    <meta
+      name="description"
+      content="CATECOIN ($CATE) — a community-driven memecoin born from a real story of rescue, love and a golden guardian. Launching on the Robinhood chain via bow.fun."
+    />
+
+    <!-- Favicon: the $CATE coin -->
+    <link rel="icon" href="photo_12_2026-07-26_15-14-51.jpg" />
+
+    <!-- Google Fonts (playful) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Kosugi+Maru&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind (Play CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              catorange: "#C97932",
+              guardgold: "#FFCA55",
+              blanket: "#66B8F5",
+              sakura: "#F7A9BE",
+              sunflower: "#FFD34E",
+              cream: "#FFF6E6",
+              choco: "#583523",
+              navy: "#16203A",
+            },
+            fontFamily: {
+              display: ['"Baloo 2"', "cursive"],
+              body: ["Nunito", "sans-serif"],
+              jp: ['"Kosugi Maru"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Nunito", sans-serif;
+        color: #583523;
+        overflow-x: hidden;
+      }
+      .font-jp {
+        font-family: "Kosugi Maru", sans-serif;
+      }
+      .font-display {
+        font-family: "Baloo 2", cursive;
+      }
+
+      /* Hand-drawn rounded card look */
+      .storycard {
+        border: 3px solid #583523;
+        border-radius: 28px;
+        box-shadow: 6px 8px 0 rgba(88, 53, 35, 0.18);
+        background: #fffaf0;
+        transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+          box-shadow 0.35s;
+      }
+      .storycard:hover {
+        transform: translateY(-8px) rotate(-0.6deg);
+        box-shadow: 10px 14px 0 rgba(88, 53, 35, 0.22);
+      }
+
+      /* Section wave dividers */
+      .wave {
+        line-height: 0;
+      }
+
+      /* ---------- Hero halo glow ---------- */
+      .halo-glow {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 202, 85, 0.85) 0%,
+          rgba(255, 211, 78, 0.35) 40%,
+          rgba(255, 211, 78, 0) 70%
+        );
+        filter: blur(6px);
+        animation: haloPulse 3.2s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes haloPulse {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+      }
+
+      /* ---------- Kitten breathe + blink (applied to hero art) ---------- */
+      .breathe {
+        animation: breathe 5.5s ease-in-out infinite;
+        transform-origin: center bottom;
+      }
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          transform: scale(1.018) rotate(-0.35deg);
+        } /* gentle blanket sway */
+      }
+      .blink {
+        animation: blink 6.5s ease-in-out infinite;
+      }
+      @keyframes blink {
+        0%,
+        92%,
+        100% {
+          filter: brightness(1);
+        }
+        95% {
+          filter: brightness(1.12);
+        }
+      }
+
+      /* ---------- Sakura petals ---------- */
+      .petal {
+        position: fixed;
+        top: -40px;
+        width: 16px;
+        height: 16px;
+        background: #f7a9be;
+        border-radius: 60% 0 60% 0;
+        opacity: 0.8;
+        pointer-events: none;
+        z-index: 5;
+        will-change: transform;
+      }
+
+      /* ---------- Paw-print scroll trail ---------- */
+      .paw {
+        opacity: 0;
+        transform: scale(0.4) rotate(var(--r, 0deg));
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+      .paw.show {
+        opacity: 0.55;
+        transform: scale(1) rotate(var(--r, 0deg));
+      }
+
+      /* Paw-print background texture */
+      .paw-bg {
+        background-image: radial-gradient(
+            circle at 20% 30%,
+            rgba(88, 53, 35, 0.05) 0 6px,
+            transparent 7px
+          ),
+          radial-gradient(
+            circle at 60% 70%,
+            rgba(88, 53, 35, 0.05) 0 6px,
+            transparent 7px
+          );
+        background-size: 120px 120px;
+      }
+
+      /* ---------- Speech bubbles on character cards ---------- */
+      .bubble {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translate(-50%, -14px) scale(0.8);
+        background: #fff;
+        border: 3px solid #583523;
+        border-radius: 18px;
+        padding: 8px 14px;
+        font-weight: 800;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        z-index: 20;
+        box-shadow: 3px 4px 0 rgba(88, 53, 35, 0.18);
+      }
+      .bubble::after {
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 12px 10px 0 10px;
+        border-style: solid;
+        border-color: #583523 transparent transparent transparent;
+      }
+      .group:hover .bubble {
+        opacity: 1;
+        transform: translate(-50%, -22px) scale(1);
+      }
+      .group:hover .charimg {
+        transform: scale(1.06) rotate(-1deg);
+      }
+      .charimg {
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      /* ---------- Starry navy ---------- */
+      .starry {
+        position: relative;
+        background: linear-gradient(180deg, #16203a 0%, #1d294a 100%);
+      }
+      .star {
+        position: absolute;
+        background: #fff;
+        border-radius: 50%;
+        animation: twinkle 3s ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.25;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* Nav underline hover */
+      .navlink {
+        position: relative;
+      }
+      .navlink::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        height: 3px;
+        width: 0;
+        background: #c97932;
+        border-radius: 3px;
+        transition: width 0.3s;
+      }
+      .navlink:hover::after {
+        width: 100%;
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background: #c97932;
+        color: #fff;
+        border: 3px solid #583523;
+        box-shadow: 4px 5px 0 rgba(88, 53, 35, 0.35);
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 6px 8px 0 rgba(88, 53, 35, 0.4);
+      }
+      .btn-primary:active {
+        transform: translateY(1px);
+        box-shadow: 2px 3px 0 rgba(88, 53, 35, 0.35);
+      }
+
+      .btn-ghost {
+        background: #ffca55;
+        color: #583523;
+        border: 3px solid #583523;
+        box-shadow: 4px 5px 0 rgba(88, 53, 35, 0.28);
+        transition: transform 0.15s, box-shadow 0.15s;
+      }
+      .btn-ghost:hover {
+        transform: translateY(-2px);
+        box-shadow: 6px 8px 0 rgba(88, 53, 35, 0.34);
+      }
+
+      /* Music button spin ring when playing */
+      #musicToggle.playing .disc {
+        animation: spin 4s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Mobile menu */
+      #mobileMenu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+      #mobileMenu.open {
+        max-height: 420px;
+      }
+
+      /* Respect reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .breathe,
+        .blink,
+        .halo-glow,
+        .star,
+        #musicToggle .disc,
+        .petal {
+          animation: none !important;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-cream">
+    <!-- ===================== NAV ===================== -->
+    <header
+      class="fixed top-0 inset-x-0 z-50 bg-cream/85 backdrop-blur-md border-b-2 border-choco/15"
+    >
+      <nav
+        class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between"
+      >
+        <a href="#hero" class="flex items-center gap-2 shrink-0">
+          <img
+            src="photo_12_2026-07-26_15-14-51.jpg"
+            alt="CATECOIN logo"
+            class="w-10 h-10 rounded-full border-2 border-choco shadow"
+          />
+          <span
+            class="font-display text-2xl font-extrabold text-catorange tracking-tight"
+            >CATECOIN</span
+          >
+        </a>
+
+        <div
+          class="hidden md:flex items-center gap-7 font-display font-semibold text-choco"
+        >
+          <a href="#family" class="navlink">Family</a>
+          <a href="#about" class="navlink">Story</a>
+          <a href="#tokenomics" class="navlink">Tokenomics</a>
+          <a href="#buy" class="navlink">How to Buy</a>
+          <a href="#chart" class="navlink">Chart</a>
+          <a href="#community" class="navlink">Community</a>
+          <a
+            href="https://bow.fun/?token=0x8382342eb994dbc3ee845b8ad3d99c1313ae7b03"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary rounded-full px-5 py-2 text-sm"
+            >Buy $CATE</a
+          >
+        </div>
+
+        <button
+          id="hamburger"
+          aria-label="Open menu"
+          class="md:hidden text-choco p-2 rounded-lg border-2 border-choco/30"
+        >
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+        </button>
+      </nav>
+
+      <div id="mobileMenu" class="md:hidden bg-cream border-t border-choco/10">
+        <div
+          class="px-6 py-4 flex flex-col gap-4 font-display font-semibold text-choco"
+        >
+          <a href="#family" class="mobile-link">Family</a>
+          <a href="#about" class="mobile-link">Story</a>
+          <a href="#tokenomics" class="mobile-link">Tokenomics</a>
+          <a href="#buy" class="mobile-link">How to Buy</a>
+          <a href="#chart" class="mobile-link">Chart</a>
+          <a href="#community" class="mobile-link">Community</a>
+          <a
+            href="https://bow.fun/?token=0x8382342eb994dbc3ee845b8ad3d99c1313ae7b03"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary rounded-full px-5 py-2 text-center"
+            >Buy $CATE</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== HERO ===================== -->
+    <section id="hero" class="relative pt-24 md:pt-28 pb-20 overflow-hidden">
+      <!-- soft cloud + sun gradient -->
+      <div
+        class="absolute inset-0 -z-10"
+        style="
+          background: radial-gradient(
+              1200px 500px at 80% -10%,
+              rgba(255, 211, 78, 0.45),
+              transparent 60%
+            ),
+            radial-gradient(
+              900px 500px at 10% 10%,
+              rgba(102, 184, 245, 0.25),
+              transparent 60%
+            ),
+            linear-gradient(180deg, #fff6e6 0%, #fff 100%);
+        "
+      ></div>
+
+      <!-- paw trail (revealed on scroll) -->
+      <div
+        id="pawTrail"
+        class="pointer-events-none absolute inset-0 -z-0"
+      ></div>
+
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center relative"
+      >
+        <!-- Text -->
+        <div
+          data-aos="fade-right"
+          class="relative z-10 text-center md:text-left"
+        >
+          <span
+            class="inline-block font-jp text-sm bg-sakura/40 text-choco px-4 py-1 rounded-full border-2 border-choco/20 mb-4"
+          >
+            🐾 A New Member of the Family
+          </span>
+          <h1
+            class="font-display font-extrabold leading-[1.05] text-4xl sm:text-5xl lg:text-6xl text-choco"
+          >
+            A New Paw Has <br class="hidden sm:block" />
+            <span class="text-catorange">Joined the Family</span>
+          </h1>
+          <p class="mt-5 text-lg text-choco/80 max-w-xl mx-auto md:mx-0">
+            Born from a real story of rescue, love and companionship,
+            <b>CATECOIN</b> celebrates the little kitten who found a home—and
+            the legendary guardian watching over every step.
+          </p>
+
+          <div
+            class="mt-7 flex flex-wrap gap-4 justify-center md:justify-start"
+          >
+            <a
+              href="https://bow.fun/?token=0x8382342eb994dbc3ee845b8ad3d99c1313ae7b03"
+              target="_blank"
+              rel="noopener"
+              class="btn-primary rounded-full px-7 py-3 font-display font-bold text-lg"
+              >Buy CATECOIN 🚀</a
+            >
+            <a
+              href="#family"
+              class="btn-ghost rounded-full px-7 py-3 font-display font-bold text-lg"
+              >Meet the Family 🐾</a
+            >
+          </div>
+
+          <p class="mt-6 font-jp text-choco/70 leading-relaxed">
+            新しい家族、新しい物語。<br />
+            <span class="text-sm text-choco/50">New family, new story.</span>
+          </p>
+        </div>
+
+        <!-- Hero art -->
+        <div class="relative z-10" data-aos="fade-left">
+          <div id="heroArt" class="relative mx-auto max-w-md">
+            <!-- glowing halo positioned over the guardian dog -->
+            <div
+              class="halo-glow"
+              style="width: 120px; height: 52px; left: 8%; top: 26%"
+            ></div>
+            <img
+              src="photo_5_2026-07-26_15-14-51.jpg"
+              alt="The mother holding the kitten in a blue blanket, with the golden guardian dog beside them"
+              class="breathe blink w-full rounded-[32px] border-4 border-choco shadow-[8px_10px_0_rgba(88,53,35,.25)]"
+            />
+            <!-- floating coin -->
+            <img
+              src="photo_12_2026-07-26_15-14-51.jpg"
+              alt="$CATE coin"
+              class="absolute -bottom-6 -right-4 w-24 h-24 rounded-full border-4 border-choco shadow-lg animate-bounce"
+              style="animation-duration: 3s"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- wave divider -->
+    <div class="wave -mt-1">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="w-full h-14">
+        <path
+          fill="#FFF6E6"
+          d="M0,40 C240,90 480,0 720,30 C960,60 1200,10 1440,40 L1440,90 L0,90 Z"
+        />
+      </svg>
+    </div>
+
+    <!-- ===================== MEET THE FAMILY ===================== -->
+    <section id="family" class="relative py-20 paw-bg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <h2
+            class="font-display font-extrabold text-4xl sm:text-5xl text-catorange"
+          >
+            Meet the Family
+          </h2>
+          <p class="font-jp text-choco/60 mt-2">かぞく を しょうかい します</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Kitten -->
+          <div
+            class="group storycard p-5 pt-8 relative overflow-visible"
+            data-aos="fade-up"
+            data-aos-delay="0"
+          >
+            <div class="bubble">Nyaa! We're going to the moon! 🌙</div>
+            <div
+              class="overflow-hidden rounded-2xl border-3 border-choco/70 bg-blanket/20"
+              style="border-width: 3px"
+            >
+              <img
+                src="photo_2_2026-07-26_15-14-51.jpg"
+                alt="The new kitten wrapped in her blue blanket"
+                class="charimg w-full h-56 object-cover"
+              />
+            </div>
+            <h3
+              class="mt-4 font-display font-extrabold text-2xl text-catorange text-center"
+            >
+              The New Little Star
+            </h3>
+            <p class="text-center text-sm font-semibold text-blanket -mt-1">
+              The New Kitten
+            </p>
+            <p class="mt-3 text-choco/80 text-center">
+              Curious, playful and always wrapped in her favourite blue blanket.
+              She represents a new beginning for the family and the CATECOIN
+              community.
+            </p>
+          </div>
+
+          <!-- Guardian Dog -->
+          <div
+            class="group storycard p-5 pt-8 relative overflow-visible"
+            data-aos="fade-up"
+            data-aos-delay="120"
+          >
+            <div class="bubble">I'm watching over you. 😇</div>
+            <div
+              class="overflow-hidden rounded-2xl border-3 border-choco/70 bg-guardgold/20"
+              style="border-width: 3px"
+            >
+              <img
+                src="photo_11_2026-07-26_15-14-51.jpg"
+                alt="The golden guardian dog with a glowing halo"
+                class="charimg w-full h-56 object-cover"
+              />
+            </div>
+            <h3
+              class="mt-4 font-display font-extrabold text-2xl text-catorange text-center"
+            >
+              The Golden Guardian
+            </h3>
+            <p
+              class="text-center text-sm font-semibold text-guardgold -mt-1"
+              style="color: #d9a521"
+            >
+              The Guardian Dog
+            </p>
+            <p class="mt-3 text-choco/80 text-center">
+              A beloved companion whose kindness still shines over the family.
+              His glowing halo symbolises loyalty, protection and an everlasting
+              bond.
+            </p>
+          </div>
+
+          <!-- Mother -->
+          <div
+            class="group storycard p-5 pt-8 relative overflow-visible sm:col-span-2 lg:col-span-1"
+            data-aos="fade-up"
+            data-aos-delay="240"
+          >
+            <div class="bubble">Welcome home, little one. 💛</div>
+            <div
+              class="overflow-hidden rounded-2xl border-3 border-choco/70 bg-sakura/20"
+              style="border-width: 3px"
+            >
+              <img
+                src="photo_9_2026-07-26_15-14-51.jpg"
+                alt="The loving mother cuddling the kitten, the guardian dog watching nearby"
+                class="charimg w-full h-56 object-cover"
+              />
+            </div>
+            <h3
+              class="mt-4 font-display font-extrabold text-2xl text-catorange text-center"
+            >
+              The Heart of the Home
+            </h3>
+            <p
+              class="text-center text-sm font-semibold text-sakura -mt-1"
+              style="color: #e07d97"
+            >
+              The Loving Mother
+            </p>
+            <p class="mt-3 text-choco/80 text-center">
+              The person who opened her home to another animal in need and
+              brought the family's next chapter to life.
+            </p>
+          </div>
+        </div>
+        <p class="text-center text-choco/50 mt-8 font-jp text-sm">
+          ✨ hover the cards to hear the family ✨
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== ABOUT / STORY ===================== -->
+    <section
+      id="about"
+      class="relative py-20"
+      style="background: linear-gradient(180deg, #fff6e6 0%, #fff2d6 100%)"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-12 items-center"
+      >
+        <div data-aos="fade-right" class="order-2 md:order-1">
+          <h2
+            class="font-display font-extrabold text-4xl sm:text-5xl text-catorange"
+          >
+            The Story
+          </h2>
+          <p class="mt-5 text-lg text-choco/85 leading-relaxed">
+            CATECOIN is a community-driven memecoin inspired by a rescued
+            kitten, a loving home and a legendary guardian whose spirit
+            continues to bring joy. It represents second chances, new
+            friendships and the belief that every small life deserves warmth and
+            care.
+          </p>
+          <p class="mt-4 text-lg text-choco/85 leading-relaxed">
+            From a blue blanket to a growing global community, CATECOIN turns
+            one beautiful family story into a movement filled with kindness,
+            memes and pawsitive energy.
+          </p>
+
+          <div
+            class="mt-8 rounded-3xl border-3 border-choco p-6 text-center bg-white"
+            style="
+              border-width: 3px;
+              box-shadow: 6px 8px 0 rgba(88, 53, 35, 0.18);
+            "
+          >
+            <p
+              class="font-display font-extrabold text-2xl sm:text-3xl text-catorange"
+            >
+              “One family. Two paws. Endless love.”
+            </p>
+            <p class="mt-3 font-jp text-choco/70">
+              やさしさは、つながっていく。
+            </p>
+            <p class="text-sm text-choco/50">Kindness keeps connecting us.</p>
+          </div>
+        </div>
+
+        <div class="order-1 md:order-2" data-aos="fade-left">
+          <img
+            src="photo_6_2026-07-26_15-14-51.jpg"
+            alt="The kitten resting in a sunflower field"
+            class="w-full rounded-[32px] border-4 border-choco shadow-[8px_10px_0_rgba(88,53,35,.22)]"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TOKENOMICS ===================== -->
+    <section
+      id="tokenomics"
+      class="relative py-20 paw-bg"
+      style="background: #fff6e6"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <h2
+            class="font-display font-extrabold text-4xl sm:text-5xl text-catorange"
+          >
+            Tokenomics
+          </h2>
+          <p class="font-jp text-choco/60 mt-2">
+            トークノミクス · fair &amp; simple
+          </p>
+        </div>
+
+        <!-- headline stat -->
+        <div class="max-w-md mx-auto">
+          <div class="storycard p-8 text-center" data-aos="zoom-in">
+            <p
+              class="text-5xl sm:text-6xl font-display font-extrabold text-catorange counter"
+              data-target="1000000000"
+              data-suffix=""
+            >
+              0
+            </p>
+            <p class="mt-2 font-semibold text-choco/70 text-lg">
+              Total Supply $CATE
+            </p>
+          </div>
+        </div>
+
+        <!-- contract card -->
+        <div class="mt-10 max-w-xl mx-auto">
+          <div class="storycard p-8" data-aos="fade-up">
+            <h3
+              class="font-display font-extrabold text-2xl text-catorange mb-4"
+            >
+              Contract
+            </h3>
+            <p class="text-choco/70 mb-3">
+              Launched on the <b>Robinhood chain</b> via <b>bow.fun</b>.
+            </p>
+            <div class="flex items-stretch gap-2">
+              <code
+                id="ca"
+                class="flex-1 text-xs sm:text-sm bg-choco/5 border-2 border-choco/20 rounded-xl px-3 py-3 break-all font-mono text-choco"
+                >0x8382342eb994dbc3ee845b8ad3d99c1313ae7b03</code
+              >
+              <button
+                id="copyCA"
+                class="btn-ghost rounded-xl px-4 font-display font-bold text-sm shrink-0"
+              >
+                Copy
+              </button>
+            </div>
+            <p class="text-xs text-choco/50 mt-2">
+              Always verify the contract address before buying.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW TO BUY ===================== -->
+    <section
+      id="buy"
+      class="relative py-20"
+      style="background: linear-gradient(180deg, #fff6e6 0%, #fff2d6 100%)"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-14" data-aos="fade-up">
+          <h2
+            class="font-display font-extrabold text-4xl sm:text-5xl text-catorange"
+          >
+            How to Buy
+          </h2>
+          <p class="font-jp text-choco/60 mt-2">かいかた · four easy paws</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            class="storycard p-6 relative"
+            data-aos="fade-up"
+            data-aos-delay="0"
+          >
+            <div
+              class="absolute -top-5 -left-3 w-12 h-12 rounded-full bg-catorange text-white font-display font-extrabold text-xl flex items-center justify-center border-3 border-choco"
+              style="border-width: 3px"
+            >
+              1
+            </div>
+            <h3 class="mt-4 font-display font-bold text-xl text-choco">
+              Set Up a Wallet
+            </h3>
+            <p class="mt-2 text-choco/75 text-sm">
+              Install MetaMask (or any EVM wallet) and add the
+              <b>Robinhood chain</b> network.
+            </p>
+          </div>
+          <div
+            class="storycard p-6 relative"
+            data-aos="fade-up"
+            data-aos-delay="100"
+          >
+            <div
+              class="absolute -top-5 -left-3 w-12 h-12 rounded-full bg-blanket text-white font-display font-extrabold text-xl flex items-center justify-center border-3 border-choco"
+              style="border-width: 3px"
+            >
+              2
+            </div>
+            <h3 class="mt-4 font-display font-bold text-xl text-choco">
+              Fund with ETH
+            </h3>
+            <p class="mt-2 text-choco/75 text-sm">
+              Bridge or deposit some ETH into your wallet to cover the swap and
+              gas fees.
+            </p>
+          </div>
+          <div
+            class="storycard p-6 relative"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
+            <div
+              class="absolute -top-5 -left-3 w-12 h-12 rounded-full bg-sakura text-white font-display font-extrabold text-xl flex items-center justify-center border-3 border-choco"
+              style="border-width: 3px"
+            >
+              3
+            </div>
+            <h3 class="mt-4 font-display font-bold text-xl text-choco">
+              Open bow.fun
+            </h3>
+            <p class="mt-2 text-choco/75 text-sm">
+              Connect your wallet on <b>bow.fun</b> using the official $CATE
+              token link.
+            </p>
+          </div>
+          <div
+            class="storycard p-6 relative"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
+            <div
+              class="absolute -top-5 -left-3 w-12 h-12 rounded-full bg-sunflower text-choco font-display font-extrabold text-xl flex items-center justify-center border-3 border-choco"
+              style="border-width: 3px"
+            >
+              4
+            </div>
+            <h3 class="mt-4 font-display font-bold text-xl text-choco">
+              Swap for $CATE
+            </h3>
+            <p class="mt-2 text-choco/75 text-sm">
+              Enter an amount, confirm the swap, and welcome the newest paw to
+              your bag! 🐾
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center mt-12" data-aos="zoom-in">
+          <a
+            href="https://bow.fun/?token=0x8382342eb994dbc3ee845b8ad3d99c1313ae7b03"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary inline-block rounded-full px-10 py-4 font-display font-bold text-xl"
+            >Buy $CATE on bow.fun 🚀</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LIVE CHART ===================== -->
+    <section
+      id="chart"
+      class="relative py-20 paw-bg"
+      style="background: #fff6e6"
+    >
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10" data-aos="fade-up">
+          <h2
+            class="font-display font-extrabold text-4xl sm:text-5xl text-catorange"
+          >
+            Live Chart
+          </h2>
+          <p class="font-jp text-choco/60 mt-2">
+            チャート · powered by DexScreener
+          </p>
+        </div>
+        <div class="storycard p-3 sm:p-4 overflow-hidden" data-aos="fade-up">
+          <div id="dexscreener-embed">
+            <iframe
+              title="CATECOIN DexScreener chart"
+              src="https://dexscreener.com/robinhood/0x4f805102A8Cd47a32A0035aCFc1C8B053fb7A902?embed=1&loadChartSettings=0&tabs=0&info=0&chartLeftToolbar=0&chartDefaultOnMobile=1&chartTheme=dark&theme=dark&chartStyle=0&chartType=usd&interval=15"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+    <style>
+      #dexscreener-embed {
+        position: relative;
+        width: 100%;
+        padding-bottom: 125%;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      @media (min-width: 1400px) {
+        #dexscreener-embed {
+          padding-bottom: 65%;
+        }
+      }
+      #dexscreener-embed iframe {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        border: 0;
+        border-radius: 20px;
+      }
+    </style>
+
+    <!-- wave into navy -->
+    <div class="wave -mb-1">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="w-full h-16">
+        <path
+          fill="#16203A"
+          d="M0,50 C240,10 480,90 720,50 C960,10 1200,80 1440,40 L1440,90 L0,90 Z"
+        />
+      </svg>
+    </div>
+
+    <!-- ===================== MEMORIAL + COMMUNITY (NAVY) ===================== -->
+    <section id="community" class="starry relative py-24 overflow-hidden">
+      <div id="starfield" class="absolute inset-0 pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <!-- memorial -->
+        <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+          <div data-aos="fade-right">
+            <img
+              src="photo_10_2026-07-26_15-14-51.jpg"
+              alt="The cat looking at a framed photo of the mother and the guardian, lit by candlelight"
+              class="w-full rounded-[32px] border-4 border-guardgold shadow-[0_0_40px_rgba(255,202,85,.35)]"
+            />
+          </div>
+          <div data-aos="fade-left" class="text-center md:text-left">
+            <span
+              class="inline-block font-jp text-sm bg-guardgold/20 text-guardgold px-4 py-1 rounded-full border border-guardgold/40 mb-4"
+              >😇 The Guardian Spirit</span
+            >
+            <h2
+              class="font-display font-extrabold text-4xl sm:text-5xl text-white"
+            >
+              Watching Over Us
+            </h2>
+            <p class="mt-5 text-lg text-white/80 leading-relaxed">
+              The golden guardian's light never fades. His halo glows softly
+              over every new beginning, reminding the family—and the
+              community—that love and loyalty last forever.
+            </p>
+            <p class="mt-6 font-jp text-guardgold/90">
+              いつも みまもって いるよ。
+            </p>
+            <p class="text-sm text-white/50">Always watching over you.</p>
+          </div>
+        </div>
+
+        <!-- community -->
+        <div class="text-center" data-aos="fade-up">
+          <h2
+            class="font-display font-extrabold text-4xl sm:text-5xl text-white"
+          >
+            Join the Family
+          </h2>
+          <p class="mt-3 text-white/70 max-w-xl mx-auto">
+            Come for the memes, stay for the love. Hop into the community and
+            grow the story with us. 🐾
+          </p>
+
+          <div class="mt-10 flex flex-wrap justify-center gap-6">
+            <!-- Twitter / X -->
+            <a
+              href="https://x.com/thecatecoinx"
+              target="_blank"
+              rel="noopener"
+              class="group flex flex-col items-center gap-3 w-40 rounded-3xl p-6 bg-white/5 border-2 border-white/15 hover:border-guardgold transition"
+              data-aos="zoom-in"
+            >
+              <span
+                class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center group-hover:scale-110 transition"
+              >
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#16203A">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"
+                  />
+                </svg>
+              </span>
+              <span class="font-display font-bold text-white">Twitter / X</span>
+              <span class="text-xs text-white/50">@thecatecoinx</span>
+            </a>
+
+            <!-- Telegram -->
+            <a
+              href="https://t.me/thecatecoinn"
+              target="_blank"
+              rel="noopener"
+              class="group flex flex-col items-center gap-3 w-40 rounded-3xl p-6 bg-white/5 border-2 border-white/15 hover:border-blanket transition"
+              data-aos="zoom-in"
+              data-aos-delay="120"
+            >
+              <span
+                class="w-16 h-16 rounded-2xl bg-blanket flex items-center justify-center group-hover:scale-110 transition"
+              >
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff">
+                  <path
+                    d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71l-4.14-3.05-1.99 1.93c-.23.23-.42.42-.83.42z"
+                  />
+                </svg>
+              </span>
+              <span class="font-display font-bold text-white">Telegram</span>
+              <span class="text-xs text-white/50">@thecatecoinn</span>
+            </a>
+
+            <!-- bow.fun -->
+            <a
+              href="https://bow.fun/?token=0x8382342eb994dbc3ee845b8ad3d99c1313ae7b03"
+              target="_blank"
+              rel="noopener"
+              class="group flex flex-col items-center gap-3 w-40 rounded-3xl p-6 bg-white/5 border-2 border-white/15 hover:border-[#22C55E] transition"
+              data-aos="zoom-in"
+              data-aos-delay="240"
+            >
+              <span
+                class="w-16 h-16 rounded-2xl flex items-center justify-center group-hover:scale-110 transition overflow-hidden border-2 border-white/20"
+              >
+                <img
+                  src="bowfun-logo.png"
+                  alt="bow.fun"
+                  class="w-full h-full object-cover"
+                />
+              </span>
+              <span class="font-display font-bold text-white"
+                >Buy on bow.fun</span
+              >
+              <span class="text-xs text-white/50">bow.fun</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <footer
+        class="relative z-10 mt-20 text-center text-white/50 text-sm px-6"
+      >
+        <div class="flex items-center justify-center gap-2 mb-3">
+          <img
+            src="photo_12_2026-07-26_15-14-51.jpg"
+            alt="$CATE"
+            class="w-8 h-8 rounded-full border-2 border-guardgold"
+          />
+          <span class="font-display font-bold text-white text-lg"
+            >CATECOIN</span
+          >
+        </div>
+        <p class="font-jp text-guardgold/70">新しい家族、新しい物語。</p>
+        <p class="mt-3 max-w-2xl mx-auto text-white/40 text-xs">
+          $CATE is a community meme token created for fun and to celebrate a
+          heartwarming rescue story. Nothing here is financial advice. Crypto is
+          risky—always do your own research. 🐾
+        </p>
+        <p class="mt-3">© 2026 CATECOIN · Made with 💛 for the family</p>
+      </footer>
+    </section>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+      (function () {
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        /* ---------- AOS ---------- */
+        AOS.init({
+          once: true,
+          duration: 700,
+          easing: "ease-out-cubic",
+          disable: reduce,
+        });
+
+        /* ---------- Mobile menu ---------- */
+        var hamburger = document.getElementById("hamburger");
+        var mobileMenu = document.getElementById("mobileMenu");
+        hamburger.addEventListener("click", function () {
+          mobileMenu.classList.toggle("open");
+        });
+        document.querySelectorAll(".mobile-link").forEach(function (l) {
+          l.addEventListener("click", function () {
+            mobileMenu.classList.remove("open");
+          });
+        });
+
+        /* ---------- Copy contract ---------- */
+        var copyBtn = document.getElementById("copyCA");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            var ca = document.getElementById("ca").textContent.trim();
+            navigator.clipboard.writeText(ca).then(function () {
+              var old = copyBtn.textContent;
+              copyBtn.textContent = "Copied!";
+              setTimeout(function () {
+                copyBtn.textContent = old;
+              }, 1500);
+            });
+          });
+        }
+
+        /* ---------- Animated counters ---------- */
+        function formatNum(n) {
+          return n.toLocaleString("en-US");
+        }
+        function runCounter(el) {
+          var target = parseFloat(el.getAttribute("data-target"));
+          var suffix = el.getAttribute("data-suffix") || "";
+          if (reduce) {
+            el.textContent = formatNum(target) + suffix;
+            return;
+          }
+          var dur = 1600,
+            start = null;
+          function step(ts) {
+            if (!start) start = ts;
+            var p = Math.min((ts - start) / dur, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = formatNum(Math.floor(eased * target)) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+            else el.textContent = formatNum(target) + suffix;
+          }
+          requestAnimationFrame(step);
+        }
+        var counters = document.querySelectorAll(".counter");
+        var cObs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                runCounter(e.target);
+                cObs.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.5 }
+        );
+        counters.forEach(function (c) {
+          cObs.observe(c);
+        });
+
+        /* ---------- Sakura petals ---------- */
+        if (!reduce) {
+          var petalColors = ["#F7A9BE", "#FFD1DC", "#ffc0cb"];
+          function spawnPetal() {
+            var p = document.createElement("div");
+            p.className = "petal";
+            var size = 10 + Math.random() * 12;
+            p.style.width = size + "px";
+            p.style.height = size + "px";
+            p.style.left = Math.random() * 100 + "vw";
+            p.style.background =
+              petalColors[Math.floor(Math.random() * petalColors.length)];
+            p.style.opacity = 0.5 + Math.random() * 0.4;
+            document.body.appendChild(p);
+            var driftX = Math.random() * 120 - 60;
+            var dur = 7000 + Math.random() * 6000;
+            var rot = Math.random() * 720 - 360;
+            p.animate(
+              [
+                { transform: "translate(0,0) rotate(0deg)" },
+                {
+                  transform:
+                    "translate(" +
+                    driftX +
+                    "px," +
+                    (window.innerHeight + 80) +
+                    "px) rotate(" +
+                    rot +
+                    "deg)",
+                },
+              ],
+              { duration: dur, easing: "linear" }
+            ).onfinish = function () {
+              p.remove();
+            };
+          }
+          setInterval(spawnPetal, 900);
+          for (var i = 0; i < 6; i++) setTimeout(spawnPetal, i * 300);
+        }
+
+        /* ---------- Paw-print scroll trail (hero) ---------- */
+        var trail = document.getElementById("pawTrail");
+        if (trail) {
+          var pawSVG =
+            '<svg viewBox="0 0 64 64" width="42" height="42" fill="#C97932" opacity="0.9">' +
+            '<ellipse cx="32" cy="42" rx="15" ry="12"/>' +
+            '<circle cx="14" cy="24" r="6"/><circle cx="26" cy="16" r="6.5"/>' +
+            '<circle cx="38" cy="16" r="6.5"/><circle cx="50" cy="24" r="6"/></svg>';
+          var positions = [
+            [12, 55],
+            [22, 70],
+            [34, 58],
+            [46, 74],
+            [58, 60],
+            [70, 76],
+            [82, 62],
+          ];
+          positions.forEach(function (pos, i) {
+            var d = document.createElement("div");
+            d.className = "paw";
+            d.style.position = "absolute";
+            d.style.left = pos[0] + "%";
+            d.style.top = pos[1] + "%";
+            d.style.setProperty("--r", (i % 2 === 0 ? -18 : 18) + "deg");
+            d.innerHTML = pawSVG;
+            trail.appendChild(d);
+          });
+          var paws = trail.querySelectorAll(".paw");
+          function revealPaws() {
+            var sc = window.scrollY;
+            var max = window.innerHeight * 0.9;
+            var ratio = Math.min(sc / max, 1);
+            var count = Math.floor(ratio * paws.length);
+            paws.forEach(function (p, i) {
+              p.classList.toggle("show", i < count);
+            });
+          }
+          window.addEventListener("scroll", revealPaws, { passive: true });
+          revealPaws();
+        }
+
+        /* ---------- Hero parallax ---------- */
+        if (!reduce && window.gsap) {
+          gsap.registerPlugin(ScrollTrigger);
+          gsap.to("#heroArt", {
+            y: 60,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        }
+
+        /* ---------- Starfield (navy section) ---------- */
+        var sf = document.getElementById("starfield");
+        if (sf) {
+          var n = 70;
+          for (var s = 0; s < n; s++) {
+            var star = document.createElement("span");
+            star.className = "star";
+            var sz = Math.random() * 2.4 + 0.6;
+            star.style.width = sz + "px";
+            star.style.height = sz + "px";
+            star.style.left = Math.random() * 100 + "%";
+            star.style.top = Math.random() * 100 + "%";
+            star.style.animationDelay = Math.random() * 3 + "s";
+            if (reduce) star.style.animation = "none";
+            sf.appendChild(star);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
